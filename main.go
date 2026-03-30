@@ -19,12 +19,12 @@ var todos = []todo{
 	{ID: "3", Item: "Record video", Completed: false},
 }
 
-// Get all the information
+// Get all the information - GET Request
 func getTodos(context *gin.Context) {
 	context.IndentedJSON(http.StatusOK, todos) // Marshal process --> Convert struct to JSON
 }
 
-// Add the information
+// Add the information - POST Request
 func addToDo(context *gin.Context) {
 	var newToDo todo
 
@@ -38,7 +38,7 @@ func addToDo(context *gin.Context) {
 	context.IndentedJSON(http.StatusCreated, newToDo) // Marshal process --> Convert struct to JSON to send request
 }
 
-// Get specific information based on ID
+// Get specific information based on ID - GET request
 func getToDoById(id string) (*todo, error) {
 	for i, t := range todos {
 		if t.ID == id {
@@ -59,7 +59,7 @@ func getToDo(context *gin.Context) {
 	context.IndentedJSON(http.StatusOK, t)
 }
 
-// PATCH request, switch the Completed to the opposite boolean
+// Switch the "Completed" variable to the opposite boolean - PATCH request
 func toggleTodoStatus(context *gin.Context) {
 	id := context.Param("id")
 	t, err := getToDoById(id)
@@ -72,7 +72,7 @@ func toggleTodoStatus(context *gin.Context) {
 	context.IndentedJSON(http.StatusOK, t)
 }
 
-// Delete an item in todos
+// Delete an item in todos list - DELETE Request
 func deleteTodo(context *gin.Context) {
 	id := context.Param("id")
 
